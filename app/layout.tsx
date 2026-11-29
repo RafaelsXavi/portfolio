@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Rafael | Desenvolvedor Full Stack",
+  title: {
+    default: "Rafael Silva Xavier | Desenvolvedor Full Stack",
+    template: "%s | Rafael Silva Xavier",
+  },
   description:
-    "Portfólio profissional de Rafael, desenvolvedor full stack especializado em aplicações web modernas.",
+    "Desenvolvedor full stack que constrói sistemas de venda, pedidos e gestão para negócios reais: loja online, PDV, delivery e painéis administrativos.",
 };
-
 
 export default function RootLayout({
   children,
@@ -32,10 +33,16 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-zinc-950 text-zinc-100 antialiased flex flex-col min-h-screen`}
+        className={`${schibsted.variable} ${sourceSerif.variable} font-sans antialiased flex min-h-screen flex-col`}
       >
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2"
+        >
+          Pular para o conteúdo
+        </a>
         <Header />
-        <main className="flex-grow max-w-5xl w-full mx-auto px-6 pt-24 pb-16">
+        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-grow px-6 pb-24 pt-28 print:p-0">
           {children}
         </main>
         <Footer />
