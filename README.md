@@ -26,13 +26,15 @@ pnpm dev
 
 ## 📁 Estrutura
 
-- `app/` — Páginas (Home, Projetos, Sobre, Contato)
-- `components/` — Componentes reutilizáveis (Header, Footer, ProjectCard)
-- `public/` — Imagens e assets
+- `app/` — Páginas (Home, Projetos, estudos de caso em `/projetos/[slug]`, Sobre, Contato, Currículo)
+- `components/` — Componentes reutilizáveis (Header, Footer, ProjectRow, OrderTicket)
+- `lib/` — Fonte única de conteúdo: projetos, competências e contato
+
+Para adicionar ou editar um projeto, altere apenas `lib/projects.ts`: home, lista de projetos, estudo de caso e currículo são atualizados juntos.
 
 ## 💡 Diferenciais
 
-- Layout escuro, elegante e responsivo
+- Layout claro, editorial e responsivo
 - Animações leves e hierarquia visual clara
 - Código limpo, organizado e pronto para evolução
 - Foco em UX/UI para mercado tech

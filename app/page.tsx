@@ -1,76 +1,112 @@
-"use client";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import OrderTicket from "@/components/OrderTicket";
+import ProjectRow from "@/components/ProjectRow";
+import OtherProjects from "@/components/OtherProjects";
+import { featuredProjects } from "@/lib/projects";
+import { contact } from "@/lib/contact";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-start gap-12">
-      <motion.section
-        initial={{ y: 32, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full py-10 md:py-20"
-      >
-        <div className="space-y-6">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 text-xs font-mono mb-4"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Disponível para novos projetos
-          </motion.div>
-          
-          <h1 className="text-5xl md:text-8xl font-bold tracking-tight text-white mb-2 leading-[0.9]">
-            Rafael Silva <span className="text-gradient">Xavier</span>
+    <>
+      <section className="grid items-center gap-14 pb-20 pt-6 md:grid-cols-12 md:pt-12">
+        <div className="md:col-span-7">
+          <p className="text-slate">Rafael Silva Xavier, desenvolvedor full stack</p>
+          <h1 className="mt-5 max-w-[16ch] text-[2.6rem] font-semibold leading-[1.05] tracking-tight md:text-6xl">
+            Sistemas de venda e operação para negócios que precisam funcionar todo dia.
           </h1>
-          
-          <h2 className="text-2xl md:text-4xl font-semibold text-zinc-400 max-w-3xl leading-tight">
-            Engenheiro de Software & Especialista em <span className="text-zinc-100">Interfaces de Alta Performance</span>.
-          </h2>
-          
-          <p className="text-zinc-500 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
-            Focado em arquitetura escalável, automação inteligente e experiências digitais que convertem. 
-            Atualmente transformando ideias em produtos robustos com o ecossistema JavaScript.
+          <p className="mt-6 max-w-[54ch] font-serif text-xl leading-relaxed text-slate">
+            Construo loja online, caixa, delivery e painel de gestão como um sistema só, com o estoque, os pedidos e os
+            pagamentos falando a mesma língua. Testado, documentado e pronto para entregar ao cliente.
           </p>
-
-          <div className="flex flex-wrap gap-4 items-center">
-            <a
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
               href="/projetos"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-8 py-4 text-sm font-bold text-black hover:bg-emerald-400 transition-all hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
+              className="rounded-md bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-petrol"
             >
-              Ver Projetos
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </a>
+              Ver projetos
+            </Link>
             <a
-              href="/contato"
-              className="inline-block rounded-full border border-zinc-800 bg-zinc-900/50 backdrop-blur-sm px-8 py-4 text-sm font-bold text-zinc-300 hover:text-white hover:border-zinc-600 transition-all"
+              href={`mailto:${contact.email}`}
+              className="rounded-md border border-line bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-ink"
             >
-              Vamos conversar
+              Enviar e-mail
             </a>
           </div>
-
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="pt-16 border-t border-zinc-900 mt-16"
-          >
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-600 mb-6">Expertise Principal</p>
-            <div className="flex flex-wrap gap-x-8 gap-y-4 text-zinc-400 font-medium">
-              {['React / Next.js', 'Node.js / NestJS', 'PostgreSQL / Prisma', 'TypeScript', 'Docker / AWS'].map((tech) => (
-                <div key={tech} className="flex items-center gap-2 hover:text-zinc-100 transition-colors">
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50" />
-                  {tech}
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
-      </motion.section>
-    </div>
+        <div className="md:col-span-5">
+          <OrderTicket />
+        </div>
+      </section>
+
+      <section aria-labelledby="sistemas" className="pt-8">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="sistemas" className="text-2xl font-semibold tracking-tight">
+            Sistemas construídos para clientes
+          </h2>
+          <Link href="/projetos" className="text-sm text-petrol underline-offset-4 hover:underline">
+            Todos os projetos
+          </Link>
+        </div>
+        {featuredProjects.map((project) => (
+          <ProjectRow key={project.slug} project={project} />
+        ))}
+      </section>
+
+      <section aria-labelledby="como-trabalho" className="mt-16 grid gap-10 rounded-lg bg-ink px-8 py-12 text-paper md:grid-cols-12 md:px-12">
+        <h2 id="como-trabalho" className="text-2xl font-semibold tracking-tight md:col-span-4">
+          Como eu trabalho
+        </h2>
+        <dl className="grid gap-8 sm:grid-cols-2 md:col-span-8">
+          <div>
+            <dt className="font-semibold">Regra de negócio no servidor</dt>
+            <dd className="mt-2 text-[#b8c4cd]">
+              Preço, estoque e status do pedido são validados na API, nunca só na tela.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Segredos fora do navegador</dt>
+            <dd className="mt-2 text-[#b8c4cd]">
+              Chaves de pagamento, banco e upload ficam em variáveis de ambiente do servidor.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Teste antes de entregar</dt>
+            <dd className="mt-2 text-[#b8c4cd]">
+              Lint, typecheck, testes automatizados e ambiente local isolado antes de cada deploy.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Documentação de passagem</dt>
+            <dd className="mt-2 text-[#b8c4cd]">
+              Cada projeto tem guia de instalação, configuração e checklist de entrega ao cliente.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="outros" className="mt-20">
+        <h2 id="outros" className="mb-6 text-2xl font-semibold tracking-tight">
+          Outros projetos
+        </h2>
+        <OtherProjects />
+      </section>
+
+      <section aria-labelledby="contato-home" className="mt-20 max-w-2xl">
+        <h2 id="contato-home" className="text-3xl font-semibold tracking-tight">
+          Tem uma operação que precisa de sistema?
+        </h2>
+        <p className="mt-4 font-serif text-lg leading-relaxed text-slate">
+          Estou aberto a vagas de desenvolvimento full stack e a projetos freelance. Respondo por e-mail ou LinkedIn.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <a href={`mailto:${contact.email}`} className="font-medium text-petrol underline underline-offset-4">
+            {contact.email}
+          </a>
+          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-petrol underline underline-offset-4">
+            LinkedIn
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
